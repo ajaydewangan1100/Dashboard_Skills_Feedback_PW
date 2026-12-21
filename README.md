@@ -2,10 +2,10 @@
 
 Reads learner feedback live from a Google Sheet through Google Apps Script, hosted on Vercel.
 
-## 1. Google Sheet
-1. Open the sheet, then **Extensions > Apps Script**, and paste in `apps-script/Code.gs`.
-2. Change `TAB_NAME` if your tab is not called `Form responses`.
-3. **Project Settings > Script properties**: add `API_TOKEN` with a long random value.
+## 1. Apps Script (view access to the sheet is enough)
+1. Go to https://script.google.com, click **New project** and paste in `apps-script/Code.gs`.
+2. Change `TAB_NAME` if the tab is not called `Form responses`.
+3. **Project Settings > Script properties**: add `API_TOKEN` (a long random value) and `SHEET_ID` (the part of the sheet link between `/d/` and `/edit`).
 4. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**.
 5. Approve the permissions and copy the URL ending in `/exec`.
 

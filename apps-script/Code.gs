@@ -1,11 +1,12 @@
-// Attach to your Google Sheet: Extensions > Apps Script
+// Create at script.google.com (view access to the sheet is enough)
 var TAB_NAME = 'Form responses'; // change if your tab has a different name
 
 function doGet(e) {
   var token = PropertiesService.getScriptProperties().getProperty('API_TOKEN');
   if (!token || !e || !e.parameter || e.parameter.token !== token) return json({ error: 'Unauthorized' });
 
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  var ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(TAB_NAME);
   if (!sheet) return json({ error: 'Tab not found: ' + TAB_NAME });
 
