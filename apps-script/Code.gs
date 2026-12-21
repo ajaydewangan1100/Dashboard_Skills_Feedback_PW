@@ -30,6 +30,7 @@ function doGet(e) {
     ['feedback or suggestions', find(['feedback or suggestions', 'expectations'])]
   ];
   var tz = ss.getSpreadsheetTimeZone();
+  if (typeof tz !== 'string' || !tz) tz = 'Asia/Kolkata'; // some view-only sheets report no time zone
   var rows = values.slice(1).map(function (r) {
     return cols.map(function (c) {
       var v = c[1] < 0 ? '' : r[c[1]];
