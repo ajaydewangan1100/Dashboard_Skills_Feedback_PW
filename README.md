@@ -17,10 +17,8 @@ Reads learner feedback live from a Google Sheet through Google Apps Script, host
 |---|---|
 | `APPS_SCRIPT_URL` | the `/exec` URL |
 | `API_TOKEN` | same value as in Apps Script |
-| `DASHBOARD_USER` | a username you choose |
-| `DASHBOARD_PASSWORD` | a strong password |
 
-3. Click **Deploy**, open the site and log in.
+3. Click **Deploy**, and open the site. There is no login: anyone with the link can see the data, including learner names and comments.
 
 ## Updating
 - A push to `main` redeploys the site.
@@ -28,4 +26,4 @@ Reads learner feedback live from a Google Sheet through Google Apps Script, host
 - After editing the script: **Deploy > Manage deployments > Edit > New version**.
 
 ## Never commit
-The token, the password, or exported response files.
+The token or exported response files.
